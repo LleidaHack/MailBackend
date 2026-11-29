@@ -73,6 +73,14 @@ items = [
        ) +
      p('Si tens cap dubte, ens pots escriure a <a style="color:#ffb48c" href="mailto:$_contact_mail">$_contact_mail</a>.'
        ), 'Has rebut aquest correu perquè t’has inscrit a la HackEPS.'),
+    ('raffle_winner', 'Has guanyat el sorteig', '',
+     'Enhorabona,<br>has guanyat!', p('Hola, <strong>$name</strong>!') +
+     p('Ens fa molta il·lusió comunicar-te que has guanyat el <strong>$raffle_name</strong> de la HackEPS 2026.'
+       ) + note('Com recollir el premi', '$message') +
+     p('Si tens cap dubte, ens pots escriure a <a style="color:#ffb48c" href="mailto:$_contact_mail">$_contact_mail</a>.'
+       ),
+     'Has rebut aquest correu perquè et vas inscriure en un sorteig de la HackEPS.'
+     ),
     ('event_hacker_reminder', 'Recordatori de confirmació',
      '04 / ENS FALTA EL TEU SÍ', 'No et quedis<br>fora del repte.',
      p('Hola, <strong>$name</strong>!') +
@@ -199,9 +207,11 @@ items.append(
         wallet_badge('Add to Google Wallet', '$ticket_url/google-wallet',
                      'add-to-google-wallet.png', 283, 50)), attendee[5]))
 for key, subject, kicker, title, body, reason in items:
-    preheader = ('Gràcies pel teu interès i pel temps dedicat a la inscripció.'
-                 if key == 'event_hacker_rejected' else
-                 'La teva pròxima aventura comença aquí.')
+    preheader = {
+        'event_hacker_rejected':
+        'Gràcies pel teu interès i pel temps dedicat a la inscripció.',
+        'raffle_winner': 'T’expliquem com recollir el premi.',
+    }.get(key, 'La teva pròxima aventura comença aquí.')
     kicker_markup = f'<p style="margin:0 0 16px;font-size:11px;letter-spacing:1.3px;color:#ff9b66;font-weight:bold">{kicker}</p>' if kicker else ''
     text = f'''<!doctype html>
 <html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="supported-color-schemes" content="dark light"><title>{subject} · HackEPS</title>
@@ -233,6 +243,7 @@ for key, subject, kicker, title, body, reason in items:
         'registration_url': 'https://example.test/register',
         'name': 'Laia',
         'event_name': 'HackEPS 2026',
+        'raffle_name': 'Sorteig JCA',
         'days_left': '5',
         'token': 'preview-token',
         'email': 'laia@example.test',
