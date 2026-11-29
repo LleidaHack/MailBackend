@@ -74,12 +74,13 @@ items = [
      p('Si tens cap dubte, ens pots escriure a <a style="color:#ffb48c" href="mailto:$_contact_mail">$_contact_mail</a>.'
        ), 'Has rebut aquest correu perquè t’has inscrit a la HackEPS.'),
     ('raffle_winner', 'Has guanyat el sorteig', '',
-     'Enhorabona,<br>has guanyat!',
-     p('Hola, <strong>$name</strong>!') +
+     'Enhorabona,<br>has guanyat!', p('Hola, <strong>$name</strong>!') +
      p('Ens fa molta il·lusió comunicar-te que has guanyat el <strong>$raffle_name</strong> de la HackEPS 2026.'
        ) + note('Com recollir el premi', '$message') +
      p('Si tens cap dubte, ens pots escriure a <a style="color:#ffb48c" href="mailto:$_contact_mail">$_contact_mail</a>.'
-       ), 'Has rebut aquest correu perquè et vas inscriure en un sorteig de la HackEPS.'),
+       ),
+     'Has rebut aquest correu perquè et vas inscriure en un sorteig de la HackEPS.'
+     ),
     ('event_hacker_reminder', 'Recordatori de confirmació',
      '04 / ENS FALTA EL TEU SÍ', 'No et quedis<br>fora del repte.',
      p('Hola, <strong>$name</strong>!') +
